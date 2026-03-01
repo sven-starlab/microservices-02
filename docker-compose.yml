@@ -121,6 +121,30 @@ services:
 
       - mysql-data:/var/lib/mysql
 
+  # =========================
+  # MONGODB DATABASE SERVICE
+  # Stores uploaded videos and converted mp3 files
+  # =========================
+  mongodb:
+
+    # Use official MongoDB image
+    image: mongo:7.0
+
+    # Container name
+    container_name: mongodb
+
+    # Restart automatically if crashes
+    restart: always
+
+    # Port mapping
+    # Host 27017 → Container 27017
+    ports:
+      - "27017:27017"
+
+    # Data persistence
+    volumes:
+      - mongodb-data:/data/db
+
 
 
 # ============================================================
@@ -130,3 +154,4 @@ services:
 volumes:
 
   mysql-data:
+  mongodb-data:
