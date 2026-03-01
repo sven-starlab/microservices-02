@@ -145,7 +145,28 @@ services:
     volumes:
       - mongodb-data:/data/db
 
+  # =========================
+  # RABBITMQ MESSAGE QUEUE
+  # Used for communication between services
+  # =========================
+  rabbitmq:
 
+    # Official RabbitMQ image with GUI dashboard
+    image: rabbitmq:3-management
+
+    # Container name
+    container_name: rabbitmq
+
+    # Restart automatically
+    restart: always
+
+    # Ports
+    ports:
+      # Messaging port
+      - "5672:5672"
+
+      # Web dashboard GUI
+      - "15672:15672"
 
 # ============================================================
 # VOLUMES
