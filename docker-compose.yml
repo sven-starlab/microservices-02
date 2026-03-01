@@ -1,0 +1,101 @@
+# ============================================================
+# DOCKER COMPOSE CONFIGURATION
+# ============================================================
+# This file defines all containers for our microservices system.
+#
+# STEP 2: ONLY MYSQL FOR INITIAL TESTING
+#
+# We build infrastructure step-by-step to prevent debugging chaos.
+# ============================================================
+
+
+# ============================================================
+# VERSION
+# ============================================================
+
+version: "3.9"
+
+
+# ============================================================
+# SERVICES
+# ============================================================
+
+services:
+
+
+  # ============================================================
+  # MYSQL DATABASE SERVICE
+  # ============================================================
+  # This database stores user accounts.
+  #
+  # Used by:
+  # - auth-service
+  # - notification-service
+  #
+  # ============================================================
+
+  mysql:
+
+    # Use official MySQL image
+    image: mysql:8.0
+
+    # Container name shown in Docker Desktop
+    container_name: mysql
+
+    # Restart automatically if crashes
+    restart: always
+
+
+    # ============================================================
+    # DATABASE CONFIGURATION
+    # ============================================================
+
+    environment:
+
+      # Root password
+      MYSQL_ROOT_PASSWORD: rootpassword
+
+      # Create database automatically
+      MYSQL_DATABASE: authdb
+
+      # Create normal user automatically
+      MYSQL_USER: authuser
+
+      # Password for normal user
+      MYSQL_PASSWORD: authpassword
+
+
+    # ============================================================
+    # PORT MAPPING
+    # ============================================================
+    # Host:Container
+    #
+    # localhost:3307 → mysql container:3306
+    #
+    # Allows MySQL GUI connection (MySQL Workbench)
+    # ============================================================
+
+    ports:
+
+      - "3307:3306"
+
+
+    # ============================================================
+    # DATA PERSISTENCE
+    # ============================================================
+    # Prevent database loss when container restarts
+    # ============================================================
+
+    volumes:
+
+      - mysql-data:/var/lib/mysql
+
+
+
+# ============================================================
+# VOLUMES
+# ============================================================
+
+volumes:
+
+  mysql-data:
