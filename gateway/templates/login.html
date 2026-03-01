@@ -1,0 +1,61 @@
+<!-- ========================= -->
+<!-- LOGIN PAGE -->
+<!-- This page allows existing user to login -->
+<!-- Gateway will forward credentials to auth-service -->
+<!-- ========================= -->
+
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Login</title>
+</head>
+
+<body>
+
+    <!-- ========================= -->
+    <!-- PAGE TITLE -->
+    <!-- ========================= -->
+    <h2>User Login</h2>
+
+
+    <!-- ========================= -->
+    <!-- LOGIN FORM -->
+    <!-- POST → Gateway /login -->
+    <!-- ========================= -->
+    <form method="POST" action="/login">
+
+        <!-- ========================= -->
+        <!-- USERNAME INPUT -->
+        <!-- ========================= -->
+        <label>Username:</label><br>
+        <input type="text" name="username" required>
+        <br><br>
+
+
+        <!-- ========================= -->
+        <!-- PASSWORD INPUT -->
+        <!-- ========================= -->
+        <label>Password:</label><br>
+        <input type="password" name="password" required>
+        <br><br>
+
+
+        <!-- ========================= -->
+        <!-- SUBMIT BUTTON -->
+        <!-- ========================= -->
+        <button type="submit">Login</button>
+
+    </form>
+
+
+    <!-- ========================= -->
+    <!-- LINK TO REGISTER PAGE -->
+    <!-- ========================= -->
+    <br>
+    <a href="/register">Don't have account? Register here</a>
+
+
+</body>
+
+</html>

@@ -1,0 +1,69 @@
+<!-- ========================= -->
+<!-- REGISTER PAGE -->
+<!-- This page allows user to create account -->
+<!-- Gateway will send data to auth-service -->
+<!-- ========================= -->
+
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Register</title>
+</head>
+
+<body>
+
+    <!-- ========================= -->
+    <!-- PAGE TITLE -->
+    <!-- ========================= -->
+    <h2>Register Account</h2>
+
+
+    <!-- ========================= -->
+    <!-- REGISTER FORM -->
+    <!-- POST → Gateway /register -->
+    <!-- ========================= -->
+    <form method="POST" action="/register">
+
+        <!-- ========================= -->
+        <!-- USERNAME INPUT -->
+        <!-- ========================= -->
+        <label>Username:</label><br>
+        <input type="text" name="username" required>
+        <br><br>
+
+
+        <!-- ========================= -->
+        <!-- EMAIL INPUT -->
+        <!-- Required for notification later -->
+        <!-- ========================= -->
+        <label>Email:</label><br>
+        <input type="email" name="email" required>
+        <br><br>
+
+
+        <!-- ========================= -->
+        <!-- PASSWORD INPUT -->
+        <!-- ========================= -->
+        <label>Password:</label><br>
+        <input type="password" name="password" required>
+        <br><br>
+
+
+        <!-- ========================= -->
+        <!-- SUBMIT BUTTON -->
+        <!-- ========================= -->
+        <button type="submit">Register</button>
+
+    </form>
+
+
+    <!-- ========================= -->
+    <!-- LINK TO LOGIN PAGE -->
+    <!-- ========================= -->
+    <br>
+    <a href="/login">Already have account? Login here</a>
+
+</body>
+
+</html>

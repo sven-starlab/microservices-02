@@ -36,20 +36,13 @@ def home():
 
 
 # =========================
-# REGISTER PAGE (HTML)
+# REGISTER PAGE
+# Load register.html template
 # =========================
 @app.route("/register", methods=["GET"])
 def register_page():
 
-    return """
-    <h2>Register</h2>
-    <form method="POST">
-        Username: <input name="username"><br>
-        Email: <input name="email"><br>
-        Password: <input name="password" type="password"><br>
-        <button type="submit">Register</button>
-    </form>
-    """
+    return render_template("register.html")
 
 
 # =========================
@@ -78,18 +71,12 @@ def register():
 
 # =========================
 # LOGIN PAGE
+# Load login.html template
 # =========================
 @app.route("/login", methods=["GET"])
 def login_page():
 
-    return """
-    <h2>Login</h2>
-    <form method="POST">
-        Username: <input name="username"><br>
-        Password: <input name="password" type="password"><br>
-        <button type="submit">Login</button>
-    </form>
-    """
+    return render_template("login.html")
 
 
 # =========================
