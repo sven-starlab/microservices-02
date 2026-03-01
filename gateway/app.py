@@ -7,11 +7,34 @@ from flask import Flask, request, jsonify, render_template, redirect, url_for
 # requests → allows gateway to talk to auth-service
 import requests
 
+# =========================
+# MongoDB library
+# =========================
+from pymongo import MongoClient
+
+# =========================
+# File handling
+# =========================
+import gridfs
+
 
 # =========================
 # CREATE FLASK APP
 # =========================
 app = Flask(__name__)
+
+# =========================
+# CONNECT TO MONGODB
+# =========================
+
+# Connect to MongoDB container
+mongo_client = MongoClient("mongodb://mongodb:27017")
+
+# Create database
+db = mongo_client["video_db"]
+
+# GridFS allows storing large files (video, mp3)
+fs = gridfs.GridFS(db)
 
 
 # =========================
@@ -99,6 +122,33 @@ def login():
 
     return response.text, response.status_code
 
+# =========================
+# UPLOAD PAGE
+# Show upload form
+# =========================
+@app.route("/upload", methods=["GET"])
+def upload_page():
+
+    return render_template("upload.html")
+
+
+# =========================
+# HANDLE VIDEO UPLOAD
+# Store video inside MongoDB
+# =========================
+@app.route("/upload", methods=["POST"])
+def upload_video():
+
+    # Get uploaded file
+    video = request.files["video"]
+
+    # Store file inside MongoDB GridFS
+    file_id = fs.put(
+        video,
+        filename=video.filename
+    )
+
+    return f"Video uploaded successfully. ID: {file_id}"
 
 # =========================
 # RUN APP
