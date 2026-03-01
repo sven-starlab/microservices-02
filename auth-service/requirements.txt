@@ -1,0 +1,12 @@
+# ============================================================
+# AUTH SERVICE REQUIREMENTS
+# ============================================================
+
+# Flask web framework
+Flask==3.0.0
+
+# MySQL connector
+mysql-connector-python==8.3.0
+
+# JWT token generation
+PyJWT==2.8.0
