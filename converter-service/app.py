@@ -11,6 +11,11 @@ import gridfs
 # RabbitMQ messaging module
 from shared.rabbitmq import consume_message, send_message
 
+# =========================
+# REQUIRED FOR MONGODB ID CONVERSION
+# =========================
+
+from bson import ObjectId
 
 # =========================
 # CONNECT TO MONGODB
@@ -41,7 +46,7 @@ def process_video(message):
     # FETCH VIDEO FROM MONGODB
     # =========================
 
-    video_file = fs.get(video_id)
+    video_file = fs.get(ObjectId(video_id))
 
     video_data = video_file.read()
 
@@ -73,7 +78,7 @@ def process_video(message):
     # =========================
 
     send_message(
-        queue_name="mp3",
+        queue_name="mp3_ready",
         message={
             "mp3_id": str(mp3_id)
         }
@@ -89,6 +94,6 @@ def process_video(message):
 print("Converter Service started. Waiting for messages...")
 
 consume_message(
-    queue_name="video",
+    queue_name="video_upload",
     callback=process_video
 )

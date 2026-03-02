@@ -80,6 +80,19 @@ services:
       - mongodb
       - rabbitmq
 
+  # =========================
+  # NOTIFICATION SERVICE
+  # Receives message after conversion complete
+  # =========================
+  notification-service:
+    build:    
+      context: .
+      dockerfile: notification-service/Dockerfile
+    container_name: notification-service
+    restart: always
+    depends_on:
+      - rabbitmq
+      
   # ============================================================
   # MYSQL DATABASE SERVICE
   # ============================================================
