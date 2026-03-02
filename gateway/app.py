@@ -21,6 +21,12 @@ from pymongo import MongoClient
 # =========================
 import gridfs
 
+# =========================
+# Needed for downloading files
+# =========================
+from flask import send_file
+from bson import ObjectId
+import io
 
 # =========================
 # CREATE FLASK APP
@@ -164,7 +170,35 @@ def upload_video():
 
     return f"Video uploaded successfully. ID: {file_id}"
     
+# =========================
+# DOWNLOAD MP3 ENDPOINT
+# Fetch MP3 from MongoDB and return to user
+# =========================
+@app.route("/download/<mp3_id>", methods=["GET"])
+def download_mp3(mp3_id):
 
+    try:
+        # Convert string ID into MongoDB ObjectId
+        file = fs.get(ObjectId(mp3_id))
+
+        # Read file data into memory
+        file_data = file.read()
+
+        print("MP3 downloaded:", mp3_id)
+
+        # Return file to browser
+        return send_file(
+            io.BytesIO(file_data),
+            download_name="converted.mp3",
+            as_attachment=True
+        )
+
+    except Exception as e:
+
+        print("Download error:", str(e))
+
+        return "File not found", 404
+        
 # =========================
 # RUN APP
 # =========================
