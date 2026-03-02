@@ -25,7 +25,7 @@ services:
   # API GATEWAY SERVICE
   # =========================
   gateway:
-  
+
     build:
       context: .
       dockerfile: gateway/Dockerfile
@@ -55,6 +55,30 @@ services:
 
     ports:
       - "5001:5000"
+
+  # =========================
+  # CONVERTER SERVICE
+  # Consumes video_id from RabbitMQ
+  # Converts video → mp3
+  # Stores mp3 into MongoDB
+  # =========================
+  converter-service:
+
+    # Build from converter-service folder
+    build:
+      context: .
+      dockerfile: converter-service/Dockerfile
+
+    # Container name shown in Docker Desktop GUI
+    container_name: converter-service
+
+    # Restart automatically if crashes
+    restart: always
+
+    # Depends on MongoDB and RabbitMQ
+    depends_on:
+      - mongodb
+      - rabbitmq
 
   # ============================================================
   # MYSQL DATABASE SERVICE
