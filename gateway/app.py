@@ -1,6 +1,10 @@
 # =========================
 # IMPORT LIBRARIES
 # =========================
+# =========================
+# Import RabbitMQ helper
+# =========================
+from shared.rabbitmq import send_message
 # Flask → create web server
 from flask import Flask, request, jsonify, render_template, redirect, url_for
 
@@ -147,8 +151,19 @@ def upload_video():
         video,
         filename=video.filename
     )
+    # =========================
+    # SEND MESSAGE TO RABBITMQ
+    # Notify converter service
+    # =========================
+    message = {
+        "video_id": str(file_id),
+        "filename": video.filename
+    }
+
+    send_message("video_upload", message)
 
     return f"Video uploaded successfully. ID: {file_id}"
+    
 
 # =========================
 # RUN APP

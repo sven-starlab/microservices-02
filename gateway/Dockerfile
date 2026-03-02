@@ -1,24 +1,30 @@
 # =========================
-# PYTHON BASE IMAGE
+# Use official Python image
 # =========================
 FROM python:3.11-slim
 
 # =========================
-# WORKING DIRECTORY
+# Set working directory inside container
 # =========================
 WORKDIR /app
 
 # =========================
-# COPY FILES
+# Copy gateway service files into container
 # =========================
-COPY . .
+COPY gateway/ .
 
 # =========================
-# INSTALL DEPENDENCIES
+# Copy shared folder into container
+# REQUIRED so shared.rabbitmq can be imported
+# =========================
+COPY shared/ ./shared/
+
+# =========================
+# Install Python dependencies
 # =========================
 RUN pip install -r requirements.txt
 
 # =========================
-# RUN GATEWAY
+# Start Gateway service
 # =========================
 CMD ["python", "app.py"]
