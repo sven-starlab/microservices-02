@@ -200,6 +200,26 @@ def download_mp3(mp3_id):
         return "File not found", 404
         
 # =========================
+# CHECK CONVERSION STATUS
+# Returns processing or completed
+# =========================
+@app.route("/status/<mp3_id>", methods=["GET"])
+def check_status(mp3_id):
+
+    status = db["conversion_status"].find_one({"mp3_id": mp3_id})
+
+    if status:
+        return jsonify({
+            "mp3_id": mp3_id,
+            "status": status["status"]
+        })
+    else:
+        return jsonify({
+            "mp3_id": mp3_id,
+            "status": "processing"
+        })
+        
+# =========================
 # RUN APP
 # =========================
 if __name__ == "__main__":
