@@ -19,6 +19,11 @@ COPY converter-service/ .
 COPY shared/ ./shared/
 
 # =========================
+# INSTALL FFmpeg (REQUIRED)
+# =========================
+RUN apt-get update && apt-get install -y ffmpeg
+
+# =========================
 # INSTALL DEPENDENCIES
 # =========================
 RUN pip install -r requirements.txt

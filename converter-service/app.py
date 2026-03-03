@@ -54,11 +54,48 @@ def process_video(message):
 
 
     # =========================
-    # SIMULATE VIDEO → MP3 CONVERSION
-    # (REAL conversion added later)
+    # REAL VIDEO → MP3 CONVERSION USING FFmpeg
     # =========================
 
-    mp3_data = video_data   # testing phase
+    import subprocess
+    import os
+
+    # Temporary file paths inside container
+    video_path = "/tmp/input_video"
+    mp3_path = "/tmp/output_audio.mp3"
+
+    # =========================
+    # SAVE VIDEO TEMPORARILY
+    # =========================
+    with open(video_path, "wb") as f:
+        f.write(video_data)
+
+    print("Video saved temporarily")
+
+    # =========================
+    # CONVERT VIDEO → MP3
+    # =========================
+    subprocess.run([
+        "ffmpeg",
+        "-i", video_path,
+        "-q:a", "0",
+        "-map", "a",
+        mp3_path
+    ], check=True)
+
+    print("Video converted to MP3")
+
+    # =========================
+    # READ CONVERTED MP3
+    # =========================
+    with open(mp3_path, "rb") as f:
+        mp3_data = f.read()
+
+    # =========================
+    # CLEANUP TEMP FILES
+    # =========================
+    os.remove(video_path)
+    os.remove(mp3_path)
 
 
     # =========================
