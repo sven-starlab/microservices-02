@@ -46,6 +46,13 @@ db = mongo_client["video_db"]
 # GridFS allows storing large files (video, mp3)
 fs = gridfs.GridFS(db)
 
+# =========================
+# JWT AUTHENTICATION
+# =========================
+import jwt
+from functools import wraps
+
+SECRET_KEY = "mysecretkey"
 
 # =========================
 # AUTH SERVICE INTERNAL URL
@@ -54,6 +61,29 @@ fs = gridfs.GridFS(db)
 # =========================
 AUTH_SERVICE_URL = "http://auth-service:5000"
 
+# =========================
+# TOKEN VERIFICATION DECORATOR
+# =========================
+def token_required(f):
+
+    @wraps(f)
+    def decorated(*args, **kwargs):
+
+        token = request.headers.get("Authorization")
+
+        if not token:
+            return jsonify({"message": "Token is missing"}), 401
+
+        try:
+            jwt.decode(token, SECRET_KEY, algorithms=["HS256"])
+        except jwt.ExpiredSignatureError:
+            return jsonify({"message": "Token expired"}), 401
+        except jwt.InvalidTokenError:
+            return jsonify({"message": "Invalid token"}), 401
+
+        return f(*args, **kwargs)
+
+    return decorated
 
 # =========================
 # HOME PAGE
@@ -147,6 +177,7 @@ def upload_page():
 # Store video inside MongoDB
 # =========================
 @app.route("/upload", methods=["POST"])
+@token_required
 def upload_video():
 
     # Get uploaded file
@@ -175,6 +206,7 @@ def upload_video():
 # Fetch MP3 from MongoDB and return to user
 # =========================
 @app.route("/download/<mp3_id>", methods=["GET"])
+@token_required
 def download_mp3(mp3_id):
 
     try:
@@ -204,6 +236,7 @@ def download_mp3(mp3_id):
 # Returns processing or completed
 # =========================
 @app.route("/status/<mp3_id>", methods=["GET"])
+@token_required
 def check_status(mp3_id):
 
     status = db["conversion_status"].find_one({"mp3_id": mp3_id})
