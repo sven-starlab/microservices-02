@@ -2,3 +2,8 @@
 # RabbitMQ communication library
 # =========================
 pika==1.3.2
+
+# =========================
+# MongoDB connection
+# =========================
+pymongo==4.6.1

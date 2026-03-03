@@ -91,6 +91,7 @@ services:
     container_name: notification-service
     restart: always
     depends_on:
+      - mongodb
       - rabbitmq
       
   # ============================================================

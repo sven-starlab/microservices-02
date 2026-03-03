@@ -17,8 +17,19 @@
 # =========================
 # IMPORT RABBITMQ CONSUMER
 # =========================
-
 from shared.rabbitmq import consume_message
+
+# =========================
+# IMPORT LIBRARIES
+# =========================
+# MongoDB client
+from pymongo import MongoClient
+# =========================
+# CONNECT TO MONGODB
+# =========================
+client = MongoClient("mongodb://mongodb:27017")
+db = client["video_db"]
+status_collection = db["conversion_status"]
 
 
 # =========================
@@ -33,6 +44,16 @@ def handle_notification(message):
 
     mp3_id = message["mp3_id"]
 
+    # =========================
+    # STORE CONVERSION STATUS
+    # =========================
+
+    status_collection.insert_one({
+        "mp3_id": mp3_id,
+        "status": "completed"
+    })
+
+    print("Conversion status saved to MongoDB")
 
     # =========================
     # PRINT NOTIFICATION (TESTING PHASE)
