@@ -50,6 +50,7 @@ def handle_notification(message):
 
     status_collection.insert_one({
         "mp3_id": mp3_id,
+        "user_id": message["user_id"],
         "status": "completed"
     })
 

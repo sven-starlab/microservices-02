@@ -163,7 +163,8 @@ def login():
         )
 
         return jsonify({
-            "token": token
+            "token": token,
+            "user_id": str(user[0])
         })
 
 

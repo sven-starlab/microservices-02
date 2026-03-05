@@ -75,7 +75,8 @@ def token_required(f):
             return jsonify({"message": "Token is missing"}), 401
 
         try:
-            jwt.decode(token, SECRET_KEY, algorithms=["HS256"])
+            data = jwt.decode(token, SECRET_KEY, algorithms=["HS256"])
+            request.user = data
         except jwt.ExpiredSignatureError:
             return jsonify({"message": "Token expired"}), 401
         except jwt.InvalidTokenError:
@@ -194,7 +195,8 @@ def upload_video():
     # =========================
     message = {
         "video_id": str(file_id),
-        "filename": video.filename
+        "filename": video.filename,
+        "user_id": request.user["user_id"]
     }
 
     send_message("video_upload", message)
@@ -212,6 +214,14 @@ def download_mp3(mp3_id):
     try:
         # Convert string ID into MongoDB ObjectId
         file = fs.get(ObjectId(mp3_id))
+        
+        status = db["conversion_status"].find_one({"mp3_id": mp3_id})
+
+        if not status:
+            return jsonify({"message": "File not found"}), 404
+
+        if status["user_id"] != request.user["user_id"]:
+            return jsonify({"message": "Forbidden"}), 403
 
         # Read file data into memory
         file_data = file.read()

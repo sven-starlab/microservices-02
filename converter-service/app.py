@@ -117,7 +117,8 @@ def process_video(message):
     send_message(
         queue_name="mp3_ready",
         message={
-            "mp3_id": str(mp3_id)
+            "mp3_id": str(mp3_id),
+            "user_id": message["user_id"]
         }
     )
 
