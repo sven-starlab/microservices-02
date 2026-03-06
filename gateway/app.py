@@ -285,6 +285,17 @@ def list_my_files():
             "mp3_id": file["mp3_id"],
             "status": file["status"]
         })
+    
+    download_link = None
+
+    if file["status"] == "completed":
+        download_link = f"/download/{file['mp3_id']}"
+
+    results.append({
+        "mp3_id": file["mp3_id"],
+        "status": file["status"],
+        "download_url": download_link
+    })
 
     return jsonify(results)
 
@@ -299,7 +310,7 @@ def health():
         "service": "gateway",
         "status": "running"
     })
-    
+
 # =========================
 # RUN APP
 # =========================
