@@ -262,6 +262,28 @@ def check_status(mp3_id):
         "mp3_id": mp3_id,
         "status": status["status"]
     })
+    
+# =========================
+# LIST USER FILES
+# Shows all MP3 conversions belonging to user
+# =========================
+@app.route("/myfiles", methods=["GET"])
+@token_required
+def list_my_files():
+
+    files = db["conversion_status"].find({
+        "user_id": request.user["user_id"]
+    })
+
+    results = []
+
+    for file in files:
+        results.append({
+            "mp3_id": file["mp3_id"],
+            "status": file["status"]
+        })
+
+    return jsonify(results)
         
 # =========================
 # RUN APP
