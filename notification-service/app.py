@@ -54,18 +54,18 @@ def handle_notification(message):
         "status": "completed"
     })
 
-    print("Conversion status saved to MongoDB")
+    print("[Notification-service] Conversion status saved to MongoDB")
 
     # =========================
     # PRINT NOTIFICATION (TESTING PHASE)
     # =========================
 
     print("\n=================================")
-    print("NOTIFICATION RECEIVED")
+    print("[Notification-service] MP3 READY")
     print("=================================")
 
-    print(f"MP3 ID: {mp3_id}")
-    print("Conversion completed successfully")
+    print(f"[Notification-service] MP3 ID: {mp3_id}")
+    print("[Notification-service] Conversion completed successfully")
 
     print("=================================\n")
 

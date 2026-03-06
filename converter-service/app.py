@@ -37,7 +37,7 @@ fs = gridfs.GridFS(db)
 # =========================
 def process_video(message):
 
-    print("Received message:", message)
+    print("[Converter-service] Received video upload message:", message)
 
     # Extract video_id from message
     video_id = message["video_id"]
@@ -50,7 +50,7 @@ def process_video(message):
 
     video_data = video_file.read()
 
-    print("Video fetched from MongoDB")
+    print("[Converter-service] Video fetched from MongoDB")
 
 
     # =========================
@@ -70,7 +70,7 @@ def process_video(message):
     with open(video_path, "wb") as f:
         f.write(video_data)
 
-    print("Video saved temporarily")
+    print("[Converter-service] Video saved temporarily")
 
     # =========================
     # CONVERT VIDEO → MP3
@@ -83,7 +83,7 @@ def process_video(message):
         mp3_path
     ], check=True)
 
-    print("Video converted to MP3")
+    print("[Converter-service] Video converted to MP3")
 
     # =========================
     # READ CONVERTED MP3
@@ -107,7 +107,7 @@ def process_video(message):
         filename="converted.mp3"
     )
 
-    print("MP3 stored in MongoDB:", mp3_id)
+    print("[Converter-service] MP3 stored in MongoDB:", mp3_id)
 
 
     # =========================
@@ -122,7 +122,7 @@ def process_video(message):
         }
     )
 
-    print("Sent conversion_done message")
+    print("[Converter-service] Sent mp3_ready message")
 
 
 # =========================
