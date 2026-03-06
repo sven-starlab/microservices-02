@@ -281,21 +281,17 @@ def list_my_files():
     results = []
 
     for file in files:
+        
+        download_link = None
+
+        if file["status"] == "completed":
+            download_link = f"/download/{file['mp3_id']}"
+
         results.append({
             "mp3_id": file["mp3_id"],
-            "status": file["status"]
+            "status": file["status"],
+            "download_url": download_link
         })
-    
-    download_link = None
-
-    if file["status"] == "completed":
-        download_link = f"/download/{file['mp3_id']}"
-
-    results.append({
-        "mp3_id": file["mp3_id"],
-        "status": file["status"],
-        "download_url": download_link
-    })
 
     return jsonify(results)
 
