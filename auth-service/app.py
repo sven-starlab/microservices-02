@@ -156,7 +156,7 @@ def login():
             {
                 "user_id": user[0],
                 "username": username,
-                "exp": datetime.datetime.utcnow() + datetime.timedelta(hours=24)
+                "exp": datetime.datetime.utcnow() + datetime.timedelta(hours=240)
             },
             SECRET_KEY,
             algorithm="HS256"

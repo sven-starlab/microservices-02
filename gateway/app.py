@@ -251,16 +251,17 @@ def check_status(mp3_id):
 
     status = db["conversion_status"].find_one({"mp3_id": mp3_id})
 
-    if status:
-        return jsonify({
-            "mp3_id": mp3_id,
-            "status": status["status"]
-        })
-    else:
-        return jsonify({
-            "mp3_id": mp3_id,
-            "status": "processing"
-        })
+    if not status:
+        return jsonify({"message": "File not found"}), 404
+
+    # Ownership check
+    if status["user_id"] != request.user["user_id"]:
+        return jsonify({"message": "Forbidden"}), 403
+
+    return jsonify({
+        "mp3_id": mp3_id,
+        "status": status["status"]
+    })
         
 # =========================
 # RUN APP
