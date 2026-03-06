@@ -201,7 +201,10 @@ def upload_video():
 
     send_message("video_upload", message)
 
-    return f"Video uploaded successfully. ID: {file_id}"
+    return jsonify({
+        "message": "Video uploaded successfully",
+        "video_id": str(file_id)
+    })
     
 # =========================
 # DOWNLOAD MP3 ENDPOINT
