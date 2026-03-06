@@ -287,7 +287,19 @@ def list_my_files():
         })
 
     return jsonify(results)
-        
+
+# =========================
+# HEALTH CHECK ENDPOINT
+# Used to verify service is running
+# =========================
+@app.route("/health", methods=["GET"])
+def health():
+
+    return jsonify({
+        "service": "gateway",
+        "status": "running"
+    })
+    
 # =========================
 # RUN APP
 # =========================
