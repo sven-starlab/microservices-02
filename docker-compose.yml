@@ -20,7 +20,6 @@ version: "3.9"
 # SERVICES
 # ============================================================
 services:  
-
   # =========================
   # API GATEWAY SERVICE
   # =========================
@@ -29,6 +28,8 @@ services:
     build:
       context: .
       dockerfile: gateway/Dockerfile
+    
+    image: svenstarlab/gateway:latest
 
     container_name: gateway
 
@@ -45,6 +46,8 @@ services:
   auth-service:
 
     build: ./auth-service
+    
+    image: svenstarlab/auth-service:latest
 
     container_name: auth-service
 
@@ -69,6 +72,8 @@ services:
       context: .
       dockerfile: converter-service/Dockerfile
 
+    image: svenstarlab/converter-service:latest
+
     # Container name shown in Docker Desktop GUI
     container_name: converter-service
 
@@ -88,6 +93,9 @@ services:
     build:    
       context: .
       dockerfile: notification-service/Dockerfile
+
+    image: svenstarlab/notification-service:latest
+
     container_name: notification-service
     restart: always
     depends_on:
