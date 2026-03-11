@@ -1,0 +1,38 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: gateway
+  labels:
+    app: gateway
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: gateway
+  template:
+    metadata:
+      labels:
+        app: gateway
+    spec:
+      containers:
+        - name: gateway
+          image: svenstarlab/gateway:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 5000
+          env:
+            - name: MONGO_HOST
+              value: mongodb
+            - name: MONGO_PORT
+              value: "27017"
+            - name: AUTH_SERVICE_URL
+              value: http://auth-service:5000
+            - name: RABBITMQ_HOST
+              value: rabbitmq
+            - name: SECRET_KEY
+              value: mysecretkey
+          resources:
+            requests:
+              memory: "256Mi"
+            limits:
+              memory: "512Mi"

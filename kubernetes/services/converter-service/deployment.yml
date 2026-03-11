@@ -1,0 +1,32 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: converter-service
+  labels:
+    app: converter-service
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: converter-service
+  template:
+    metadata:
+      labels:
+        app: converter-service
+    spec:
+      containers:
+        - name: converter-service
+          image: svenstarlab/converter-service:latest
+          imagePullPolicy: IfNotPresent
+          env:
+            - name: MONGO_HOST
+              value: mongodb
+            - name: MONGO_PORT
+              value: "27017"
+            - name: RABBITMQ_HOST
+              value: rabbitmq
+          resources:
+            requests:
+              memory: "256Mi"
+            limits:
+              memory: "512Mi"
