@@ -118,7 +118,8 @@ def process_video(message):
         queue_name="mp3_ready",
         message={
             "mp3_id": str(mp3_id),
-            "user_id": message["user_id"]
+            "user_id": message["user_id"],
+            "user_email": message["user_email"]
         }
     )
 

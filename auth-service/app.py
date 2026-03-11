@@ -140,7 +140,7 @@ def login():
     cursor = conn.cursor()
 
     cursor.execute(
-        "SELECT id FROM users WHERE username=%s AND password=%s",
+        "SELECT id, email FROM users WHERE username=%s AND password=%s",
         (username, password)
     )
 
@@ -156,6 +156,7 @@ def login():
             {
                 "user_id": user[0],
                 "username": username,
+                "user_email": user[1],
                 "exp": datetime.datetime.utcnow() + datetime.timedelta(hours=240)
             },
             SECRET_KEY,

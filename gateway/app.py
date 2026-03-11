@@ -196,7 +196,8 @@ def upload_video():
     message = {
         "video_id": str(file_id),
         "filename": video.filename,
-        "user_id": request.user["user_id"]
+        "user_id": request.user["user_id"],
+        "user_email": request.user["user_email"]
     }
 
     send_message("video_upload", message)

@@ -23,9 +23,6 @@ import smtplib
 # Used to format email content
 from email.mime.text import MIMEText
 
-# MySQL connector to retrieve user's email
-import mysql.connector
-
 # =========================
 # IMPORT RABBITMQ CONSUMER
 # =========================
@@ -43,42 +40,6 @@ client = MongoClient("mongodb://mongodb:27017")
 db = client["video_db"]
 status_collection = db["conversion_status"]
 
-# =========================
-# GET USER EMAIL FROM AUTH DATABASE
-# This function queries the MySQL users table
-# to retrieve the email address for a given user_id
-# =========================
-
-def get_user_email(user_id):
-
-    # Connect to MySQL (same DB used by auth-service)
-    conn = mysql.connector.connect(
-        host="mysql",
-        user="authuser",
-        password="authpassword",
-        database="authdb"
-    )
-
-    cursor = conn.cursor()
-
-    # Query the email from users table
-    cursor.execute(
-        "SELECT email FROM users WHERE id=%s",
-        (user_id,)
-    )
-
-    result = cursor.fetchone()
-
-    # Close DB connection
-    cursor.close()
-    conn.close()
-
-    # If email exists return it
-    if result:
-        return result[0]
-
-    # If user not found return None
-    return None
     
 # =========================
 # SEND EMAIL NOTIFICATION
@@ -141,15 +102,15 @@ def handle_notification(message):
     # RETRIEVE USER EMAIL
     # =========================
 
-    email = get_user_email(user_id)
+    user_email = message["user_email"]
 
 
     # =========================
     # SEND EMAIL NOTIFICATION
     # =========================
 
-    if email:
-        send_email(email, mp3_id)
+    if user_email:
+        send_email(user_email, mp3_id)
 
     # =========================
     # STORE CONVERSION STATUS
